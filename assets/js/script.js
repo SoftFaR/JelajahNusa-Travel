@@ -33,6 +33,7 @@ const packages = {
     description: 'Nikmati perpaduan suasana pantai, tradisi Bali, dan pemandangan matahari terbenam. Perjalanan dirancang untuk mengenal sisi santai sekaligus budaya Pulau Dewata.',
     includes: ['Transportasi lokal', 'Penginapan 2 malam', 'Tiket masuk destinasi', 'Pemandu perjalanan']
   },
+
   bromo: {
     name: 'Bromo Sunrise Trip',
     location: 'JAWA TIMUR',
@@ -44,6 +45,7 @@ const packages = {
     description: 'Saksikan perubahan warna langit saat matahari terbit, lalu jelajahi lanskap pegunungan dan lautan pasir khas kawasan Bromo.',
     includes: ['Transportasi wisata', 'Penginapan 1 malam', 'Jeep kawasan Bromo', 'Pemandu perjalanan']
   },
+
   'raja-ampat': {
     name: 'Raja Ampat Discovery',
     location: 'PAPUA BARAT DAYA',
@@ -55,6 +57,7 @@ const packages = {
     description: 'Jelajahi gugusan pulau, menikmati kejernihan laut, dan mengenal keindahan bawah laut Raja Ampat melalui perjalanan antarpulau.',
     includes: ['Transportasi kapal lokal', 'Penginapan 3 malam', 'Perlengkapan snorkeling', 'Pemandu perjalanan']
   },
+  
   'labuan-bajo': {
     name: 'Labuan Bajo Explorer',
     location: 'NUSA TENGGARA TIMUR',
