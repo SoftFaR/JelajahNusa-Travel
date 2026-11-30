@@ -261,10 +261,10 @@ button, input, textarea, select { font: inherit; }
 .modal-facts small, .modal-facts strong { display: block; }
 .modal-facts small { color: #89918a; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
 .modal-facts strong { margin-top: 4px; color: var(--forest); font-size: 13px; }
-.modal-description { margin: 21px 0; color: #667169; font-size: 11px; line-height: 1.8; }
+.modal-description { margin: 21px 0; color: #667169; font-size: 13px; line-height: 1.8; }
 .included-list h3 { margin: 0 0 10px; font-size: 11px; font-weight: 700; }
 .included-list ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 0; padding: 0; list-style: none; }
-.included-list li { color: #68736b; font-size: 10px; }
+.included-list li { color: #68736b; font-size: 12px; }
 .included-list li i { margin-right: 6px; color: #6c8a72; }
 .modal-actions { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
 .modal-actions .btn-link { color: var(--muted); font-size: 10px; }
@@ -488,7 +488,7 @@ html { scroll-padding-top: 104px; }
 .package-card .card-body { padding: 23px 21px 21px; }
 .package-place { margin-bottom: 9px; font-size: 8px; letter-spacing: .16em; }
 .package-card h3 { min-height: 52px; font-size: 23px; line-height: 1.18; }
-.package-highlight { min-height: 30px; margin: 7px 0 17px; font-size: 11px; }
+.package-highlight { min-height: 30px; margin: 7px 0 17px; font-size: 14px; }
 .package-meta {
   gap: 8px;
   margin-bottom: 17px;
@@ -727,7 +727,8 @@ html { scroll-padding-top: 104px; }
 }
 @media (max-width: 380px) {
   .gallery-grid { gap: 9px; }
-  .gallery-item { aspect-ratio: 1 / 1; }
+  .gallery-item,
+  .gallery-item-large { aspect-ratio: 1 / 1; }
 }
 
 
