@@ -12,7 +12,7 @@ JelajahNusa adalah website travel statis dengan fitur:
 - Detail paket dalam modal.
 - Form "Plan a Trip" dengan validasi per field.
 - Invoice otomatis setelah form valid.
-- Tombol cetak invoice.
+- Semua overlay bisa di-scroll di layar kecil.
 - Galeri foto dalam modal.
 - Form kontak dengan validasi per field.
 
@@ -56,9 +56,9 @@ Cari komentar pembatas seperti:
 | PACKAGES | `#packages` | Kartu paket dan tombol `data-package`. |
 | CONTACT | `#contact`, `#contactForm` | Form kontak dan error per field. |
 | FOOTER | `.site-footer` | Info penutup dan tahun otomatis. |
-| OVERLAY DETAIL PAKET | `#packageModal` | Detail paket yang dipilih. |
-| OVERLAY PLAN A TRIP | `#bookingModal`, `#bookingForm` | Form pemesanan dan error per field. |
-| OVERLAY INVOICE | `#invoiceModal` | Ringkasan invoice. |
+| OVERLAY DETAIL PAKET | `#packageModal`, `.modal-body` | Detail paket yang bisa di-scroll. |
+| OVERLAY PLAN A TRIP | `#bookingModal`, `#bookingForm` | Form pemesanan, error per field, dan area scroll. |
+| OVERLAY INVOICE | `#invoiceModal`, `.modal-body` | Ringkasan invoice yang bisa di-scroll. |
 | OVERLAY GALERI | `#galleryModal` | Foto galeri ukuran besar. |
 
 ## 4. Peta CSS (assets/css/style.css)
@@ -93,7 +93,8 @@ Cari komentar pembatas seperti:
 | OVERLAY PLAN A TRIP | Modal form pemesanan, termasuk gaya `.field-error` bersama. |
 | RESPONSIVE REFINEMENTS | Penyesuaian modal di layar kecil. |
 | OVERLAY INVOICE | Tampilan invoice. |
-| PRINT STYLES | Aturan khusus saat invoice dicetak. |
+| OVERLAY SCROLL & SMALL SCREEN | Ukuran overlay dan gambar galeri di layar kecil. |
+| PRINT STYLES | Aturan khusus saat invoice dicetak lewat browser. |
 
 Catatan: `.field-error` dan `.has-error` dipakai bersama oleh form booking dan
 form kontak. Gaya error ada di bagian OVERLAY PLAN A TRIP.
@@ -134,7 +135,7 @@ form kontak. Gaya error ada di bagian OVERLAY PLAN A TRIP.
 9. Kalau ada yang salah, `tampilkanError()` menampilkan pesan.
 10. Kalau valid, `isiInvoice()` menghitung total.
 11. Modal booking ditutup, lalu invoice ditampilkan.
-12. Tombol "Cetak Invoice" memanggil `window.print()`.
+12. Isi invoice yang panjang tetap bisa dibaca dengan scroll.
 
 ## 7. Alur Fitur Kontak
 
@@ -170,7 +171,7 @@ JavaScript mengambil elemen berdasarkan ID berikut:
   `invoiceCustomerEmail`, `invoicePackageName`, `invoiceDestination`,
   `invoiceTravelDate`, `invoiceDuration`, `invoiceItemName`,
   `invoiceItemDuration`, `invoiceQuantity`, `invoiceUnitPrice`,
-  `invoiceLineTotal`, `invoiceTotal`, `printInvoice`
+  `invoiceLineTotal`, `invoiceTotal`
 - Kontak: `contactForm`, `contactFeedback`, `contactName`, `contactEmail`,
   `contactSubject`, `contactMessage`
 - Error kontak: `errorContactName`, `errorContactEmail`,
@@ -212,11 +213,11 @@ Kalau ID di HTML diubah, JavaScript harus ikut diubah.
 6. Coba submit form kosong untuk menunjukkan validasi.
 7. Isi form dengan benar.
 8. Tunjukkan invoice dan hitungan total.
-9. Klik "Cetak Invoice" kalau diperlukan.
+9. Scroll invoice untuk menunjukkan isinya tetap bisa dibaca.
 10. Tutup invoice dan tunjukkan form kembali bersih.
 11. Buka form kontak dan submit kosong untuk menunjukkan error per field.
 12. Isi form kontak dengan benar dan kirim pesan simulasi.
-13. Tutup dengan responsivitas mobile.
+13. Tutup dengan responsivitas mobile dan scroll setiap overlay.
 
 ## 11. Bagian yang Aman untuk Diedit
 

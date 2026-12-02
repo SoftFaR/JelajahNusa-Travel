@@ -297,14 +297,16 @@
     <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
       <div class="modal-content package-modal-content">
         <button class="modal-close" type="button" data-bs-dismiss="modal" aria-label="Tutup detail paket"><i class="bi bi-x-lg"></i></button>
-        <div class="row g-0">
-          <div class="col-lg-5"><div class="modal-photo-wrap"><img id="modalPackageImage" src="assets/images/bali.jpg" alt="Foto destinasi paket"></div></div>
-          <div class="col-lg-7"><div class="modal-package-body"><p class="eyebrow"><span></span> YOUR NEXT JOURNEY</p><p class="package-place" id="modalPackageLocation">BALI</p><h2 id="packageModalTitle">Bali Escape</h2><p class="modal-highlight" id="modalPackageHighlight"></p>
-            <div class="modal-facts"><div><small>DURASI</small><strong id="modalPackageDuration"></strong></div><div><small>HARGA / ORANG</small><strong id="modalPackagePrice"></strong></div></div>
-            <p class="modal-description" id="modalPackageDescription"></p>
-            <div class="included-list"><h3>Yang termasuk dalam paket</h3><ul id="modalPackageIncludes"></ul></div>
-            <div class="modal-actions"><button class="btn btn-dark-solid" id="bookFromModal" type="button">Pesan Paket Ini <i class="bi bi-arrow-up-right"></i></button><button class="btn btn-link text-decoration-none" type="button" data-bs-dismiss="modal">Tutup</button></div>
-          </div></div>
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <div class="col-lg-5"><div class="modal-photo-wrap"><img id="modalPackageImage" src="assets/images/bali.jpg" alt="Foto destinasi paket"></div></div>
+            <div class="col-lg-7"><div class="modal-package-body"><p class="eyebrow"><span></span> YOUR NEXT JOURNEY</p><p class="package-place" id="modalPackageLocation">BALI</p><h2 id="packageModalTitle">Bali Escape</h2><p class="modal-highlight" id="modalPackageHighlight"></p>
+              <div class="modal-facts"><div><small>DURASI</small><strong id="modalPackageDuration"></strong></div><div><small>HARGA / ORANG</small><strong id="modalPackagePrice"></strong></div></div>
+              <p class="modal-description" id="modalPackageDescription"></p>
+              <div class="included-list"><h3>Yang termasuk dalam paket</h3><ul id="modalPackageIncludes"></ul></div>
+              <div class="modal-actions"><button class="btn btn-dark-solid" id="bookFromModal" type="button">Pesan Paket Ini <i class="bi bi-arrow-up-right"></i></button><button class="btn btn-link text-decoration-none" type="button" data-bs-dismiss="modal">Tutup</button></div>
+            </div></div>
+          </div>
         </div>
       </div>
     </div>
@@ -490,61 +492,63 @@
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
       <div class="modal-content invoice-modal-content">
         <button class="invoice-close" type="button" data-bs-dismiss="modal" aria-label="Tutup invoice"><i class="bi bi-x-lg"></i></button>
-        <div class="invoice-paper" id="invoicePaper">
-          <div class="invoice-brand-row">
-            <div class="invoice-brand">
-              <span class="invoice-brand-mark">J</span>
-              <span class="invoice-brand-copy"><strong>JELAJAHNUSA</strong><small>TRAVEL AGENCY · INDONESIA</small></span>
+        <div class="modal-body p-0">
+          <div class="invoice-paper" id="invoicePaper">
+            <div class="invoice-brand-row">
+              <div class="invoice-brand">
+                <span class="invoice-brand-mark">J</span>
+                <span class="invoice-brand-copy"><strong>JELAJAHNUSA</strong><small>TRAVEL AGENCY · INDONESIA</small></span>
+              </div>
+              <div class="invoice-status"><i class="bi bi-check2-circle"></i><span>REQUEST RECEIVED</span></div>
             </div>
-            <div class="invoice-status"><i class="bi bi-check2-circle"></i><span>REQUEST RECEIVED</span></div>
-          </div>
 
-          <div class="invoice-heading">
-            <div class="invoice-heading-copy">
-              <p>TRAVEL BOOKING / INVOICE</p>
-              <h2 id="invoiceTitle" tabindex="-1">Invoice Perjalanan</h2>
-              <span>Terima kasih telah merencanakan perjalanan bersama kami.</span>
+            <div class="invoice-heading">
+              <div class="invoice-heading-copy">
+                <p>TRAVEL BOOKING / INVOICE</p>
+                <h2 id="invoiceTitle" tabindex="-1">Invoice Perjalanan</h2>
+                <span>Terima kasih telah merencanakan perjalanan bersama kami.</span>
+              </div>
+              <div class="invoice-number-block">
+                <small>INVOICE NUMBER</small><strong id="invoiceNumber">JN-00000000-00000</strong>
+                <small>ISSUED ON</small><strong id="invoiceIssuedDate">—</strong>
+              </div>
             </div>
-            <div class="invoice-number-block">
-              <small>INVOICE NUMBER</small><strong id="invoiceNumber">JN-00000000-00000</strong>
-              <small>ISSUED ON</small><strong id="invoiceIssuedDate">—</strong>
+
+            <div class="invoice-parties">
+              <div class="invoice-info-block">
+                <small>DIKIRIM KEPADA</small>
+                <strong id="invoiceCustomerName">Nama Pemesan</strong>
+                <span id="invoiceCustomerEmail">email@example.com</span>
+              </div>
+              <div class="invoice-info-block">
+                <small>RINGKASAN PERJALANAN</small>
+                <strong id="invoicePackageName">Nama Paket</strong>
+                <span id="invoiceDestination">Destinasi</span>
+                <span id="invoiceTravelDate">Tanggal perjalanan</span>
+                <span id="invoiceDuration">Durasi perjalanan</span>
+              </div>
             </div>
-          </div>
 
-          <div class="invoice-parties">
-            <div class="invoice-info-block">
-              <small>DIKIRIM KEPADA</small>
-              <strong id="invoiceCustomerName">Nama Pemesan</strong>
-              <span id="invoiceCustomerEmail">email@example.com</span>
+            <div class="invoice-table-wrap">
+              <table class="invoice-table">
+                <thead><tr><th>DESKRIPSI PAKET</th><th>QTY</th><th>HARGA / ORANG</th><th class="text-end">JUMLAH</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong id="invoiceItemName">Paket Wisata</strong><small id="invoiceItemDuration">Durasi</small></td>
+                    <td id="invoiceQuantity">1</td>
+                    <td id="invoiceUnitPrice">Rp0</td>
+                    <td class="text-end" id="invoiceLineTotal">Rp0</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <div class="invoice-info-block">
-              <small>RINGKASAN PERJALANAN</small>
-              <strong id="invoicePackageName">Nama Paket</strong>
-              <span id="invoiceDestination">Destinasi</span>
-              <span id="invoiceTravelDate">Tanggal perjalanan</span>
-              <span id="invoiceDuration">Durasi perjalanan</span>
+
+            <div class="invoice-total-row">
+              <div><small>ESTIMASI TOTAL</small><strong id="invoiceTotal">Rp0</strong><span>Harga simulasi berdasarkan paket dan jumlah peserta.</span></div>
             </div>
-          </div>
 
-          <div class="invoice-table-wrap">
-            <table class="invoice-table">
-              <thead><tr><th>DESKRIPSI PAKET</th><th>QTY</th><th>HARGA / ORANG</th><th class="text-end">JUMLAH</th></tr></thead>
-              <tbody>
-                <tr>
-                  <td><strong id="invoiceItemName">Paket Wisata</strong><small id="invoiceItemDuration">Durasi</small></td>
-                  <td id="invoiceQuantity">1</td>
-                  <td id="invoiceUnitPrice">Rp0</td>
-                  <td class="text-end" id="invoiceLineTotal">Rp0</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="invoice-footnote"><i class="bi bi-info-circle"></i><p>Invoice ini dibuat secara otomatis sebagai bukti simulasi dari hasil booking form.</p></div>
           </div>
-
-          <div class="invoice-total-row">
-            <div><small>ESTIMASI TOTAL</small><strong id="invoiceTotal">Rp0</strong><span>Harga simulasi berdasarkan paket dan jumlah peserta.</span></div>
-          </div>
-
-          <div class="invoice-footnote"><i class="bi bi-info-circle"></i><p>Invoice ini dibuat secara otomatis sebagai bukti simulasi dari hasil booking form.</p></div>
         </div>
         <div class="invoice-actions">
           <button class="btn btn-dark-solid" type="button" data-bs-dismiss="modal">Selesai <i class="bi bi-check2"></i></button>

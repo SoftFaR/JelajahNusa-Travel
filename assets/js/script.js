@@ -463,7 +463,7 @@ formKontak.addEventListener('submit', function (event) {
     return;
   }
 
-  feedback.textContent = 'Terima kasih, ' + nama + '! Pesan berhasil disimulasikan. Tim JelajahNusa akan menyambut ceritamu.';
+  feedback.textContent = 'Terima kasih, ' + nama + '! Pesan berhasil. Tim JelajahNusa akan menyambut ceritamu.';
   feedback.classList.add('success');
   formKontak.reset();
   hapusSemuaErrorKontak();

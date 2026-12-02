@@ -988,6 +988,19 @@ button, input, textarea, select {
   background: var(--paper);
 }
 
+#packageModal .modal-dialog {
+  max-width: min(1140px, calc(100vw - 32px));
+}
+
+#packageModal .modal-body,
+.booking-modal .modal-body,
+#invoiceModal .modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
 .modal-close, .gallery-modal-close {
   position: absolute;
   top: 15px;
@@ -1120,6 +1133,7 @@ button, input, textarea, select {
 
 .gallery-modal img {
   max-height: 82vh;
+  max-height: 82dvh;
   width: auto;
   max-width: 100%;
   margin: 0 auto;
@@ -2725,6 +2739,21 @@ button, input, textarea, select {
 }
 
 /* =========================================
+   OVERLAY SCROLL & SMALL SCREEN
+========================================= */
+@media (max-width: 767.98px) {
+  #packageModal .modal-dialog,
+  .gallery-modal .modal-dialog {
+    max-width: calc(100vw - 16px);
+    margin: 8px auto;
+  }
+  .gallery-modal img {
+    max-height: 74vh;
+    max-height: 74dvh;
+  }
+}
+
+/* =========================================
    PRINT STYLES
 ========================================= */
 @media print {
@@ -2751,12 +2780,21 @@ button, input, textarea, select {
   }
   #invoiceModal .modal-dialog {
     max-width: none !important;
+    height: auto !important;
     margin: 0 !important;
     transform: none !important;
   }
   #invoiceModal .modal-content {
+    max-height: none !important;
     overflow: visible !important;
     box-shadow: none !important;
+  }
+  #invoiceModal .modal-body {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  #invoiceModal .invoice-table-wrap {
+    overflow: visible !important;
   }
   #invoiceModal .invoice-paper {
     padding: 0 !important;
