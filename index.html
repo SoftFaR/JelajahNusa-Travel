@@ -214,14 +214,61 @@
             <form class="contact-form reveal" id="contactForm" novalidate>
               <div class="form-heading"><span>01 — SEND A MESSAGE</span><p>Tell us a little about the journey you have in mind.</p></div>
               <div class="row g-3">
-                <div class="col-md-6 form-field"><label for="contactName">Nama Lengkap <sup>*</sup></label><input class="form-control" id="contactName" name="name" type="text" placeholder="Nama kamu" required></div>
-                <div class="col-md-6 form-field"><label for="contactEmail">Email <sup>*</sup></label><input class="form-control" id="contactEmail" name="email" type="email" placeholder="nama@email.com" required></div>
-                <div class="col-12 form-field"><label for="contactSubject">Subjek <sup>*</sup></label><input class="form-control" id="contactSubject" name="subject" type="text" placeholder="Apa yang ingin kamu tanyakan?" required></div>
-                <div class="col-12 form-field"><label for="contactMessage">Pesan <sup>*</sup></label><textarea class="form-control" id="contactMessage" name="message" rows="4" placeholder="Ceritakan rencana perjalananmu..." required></textarea></div>
+                <div class="col-md-6 form-field">
+                  <label for="contactName">Nama Lengkap <sup>*</sup></label>
+                  <input
+                    class="form-control"
+                    id="contactName"
+                    name="name"
+                    type="text"
+                    placeholder="Nama kamu"
+                    required
+                  >
+                  <small class="field-error" id="errorContactName" role="alert"></small>
+                </div>
+
+                <div class="col-md-6 form-field">
+                  <label for="contactEmail">Email <sup>*</sup></label>
+                  <input
+                    class="form-control"
+                    id="contactEmail"
+                    name="email"
+                    type="email"
+                    placeholder="nama@email.com"
+                    required
+                  >
+                  <small class="field-error" id="errorContactEmail" role="alert"></small>
+                </div>
+
+                <div class="col-12 form-field">
+                  <label for="contactSubject">Subjek <sup>*</sup></label>
+                  <input
+                    class="form-control"
+                    id="contactSubject"
+                    name="subject"
+                    type="text"
+                    placeholder="Apa yang ingin kamu tanyakan?"
+                    required
+                  >
+                  <small class="field-error" id="errorContactSubject" role="alert"></small>
+                </div>
+
+                <div class="col-12 form-field">
+                  <label for="contactMessage">Pesan <sup>*</sup></label>
+                  <textarea
+                    class="form-control"
+                    id="contactMessage"
+                    name="message"
+                    rows="4"
+                    placeholder="Ceritakan rencana perjalananmu..."
+                    required
+                  ></textarea>
+                  <small class="field-error" id="errorContactMessage" role="alert"></small>
+                </div>
               </div>
               <div class="contact-form-bottom"><button class="btn btn-dark-solid" type="submit">Kirim Pesan <i class="bi bi-arrow-up-right"></i></button><span>All fields are required <sup>*</sup></span></div>
               <p class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></p>
-              <p class="contact-note"><i class="bi bi-info-circle"></i> Form ini menampilkan simulasi pengiriman dan belum terhubung ke email/server.</p>
+              <p class="contact-note"><i class="bi bi-info-circle"></i> Form ini menampilkan simulasi pengiriman atau juga bisa sebagai testimoni.</p>
             </form>
           </div>
         </div>
@@ -415,7 +462,7 @@
                 <div class="booking-form-footer">
                   <p class="booking-note">
                     <i class="bi bi-shield-check"></i>
-                    Data hanya digunakan untuk simulasi. Tidak ada pembayaran atau penyimpanan ke server.
+                    Data hanya digunakan untuk simulasi.
                   </p>
                   <button class="btn btn-dark-solid booking-submit" type="submit">
                     Kirim Rencana <i class="bi bi-arrow-up-right"></i>
@@ -497,10 +544,9 @@
             <div><small>ESTIMASI TOTAL</small><strong id="invoiceTotal">Rp0</strong><span>Harga simulasi berdasarkan paket dan jumlah peserta.</span></div>
           </div>
 
-          <div class="invoice-footnote"><i class="bi bi-info-circle"></i><p>Invoice ini dibuat secara otomatis sebagai bukti simulasi permintaan perjalanan. Dokumen ini bukan tagihan pembayaran dan tidak memproses transaksi atau menyimpan data ke server.</p></div>
+          <div class="invoice-footnote"><i class="bi bi-info-circle"></i><p>Invoice ini dibuat secara otomatis sebagai bukti simulasi dari hasil booking form.</p></div>
         </div>
         <div class="invoice-actions">
-          <button class="btn invoice-print-button" id="printInvoice" type="button"><i class="bi bi-printer"></i> Cetak Invoice</button>
           <button class="btn btn-dark-solid" type="button" data-bs-dismiss="modal">Selesai <i class="bi bi-check2"></i></button>
         </div>
       </div>
