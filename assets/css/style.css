@@ -1,19 +1,7 @@
-/* =========================================================
-   JELAJAHNUSA — STYLESHEET
-
-   PETA BAGIAN CSS:
-   01. Variabel dan pengaturan dasar
-   02. Navbar, tombol, dan hero
-   03. About, Destinations, Gallery, dan Packages
-   04. Form umum dan Contact
-   05. Footer dan modal detail paket
-   06. Navbar transparan, hero fullscreen, dan penyempurnaan galeri/paket
-   07. Overlay Plan a Trip (form pemesanan)
-   08. Overlay Invoice
-   09. Responsive layout dan tampilan cetak
-
-   Cari judul bagian di bawah untuk mengubah desain tertentu.
-   ========================================================= */
+/* =========================================
+   VARIABLES
+   Ubah warna utama dan font di bagian ini.
+========================================= */
 :root {
   --paper: #f7f6f2;
   --paper-deep: #efeee8;
@@ -29,6 +17,9 @@
   --container-width: 1240px;
 }
 
+/* =========================================
+   GLOBAL STYLES
+========================================= */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 body {
@@ -49,7 +40,9 @@ button, input, textarea, select { font: inherit; }
 .skip-link { position: absolute; top: -50px; left: 16px; z-index: 2000; padding: 10px 16px; color: #fff; background: var(--forest); }
 .skip-link:focus { top: 12px; }
 
-/* NAVBAR */
+/* =========================================
+   NAVBAR
+========================================= */
 .site-header { z-index: 1020; background: rgba(247, 246, 242, .96); border-bottom: 1px solid rgba(32, 59, 51, .08); backdrop-filter: blur(16px); }
 .site-header .navbar { min-height: 82px; padding: 12px 0; }
 .brand { display: inline-flex; align-items: center; gap: 10px; margin: 0; color: var(--ink); }
@@ -66,7 +59,9 @@ button, input, textarea, select { font: inherit; }
 .btn-nav i { margin-left: 8px; }
 .navbar-toggler { padding: 7px 9px; border: 1px solid var(--line); border-radius: 2px; box-shadow: none !important; }
 
-/* BUTTONS */
+/* =========================================
+   BUTTONS
+========================================= */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; border-radius: 2px; font-size: 11px; font-weight: 700; letter-spacing: .05em; transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease; }
 .btn:hover { transform: translateY(-2px); }
 .btn-light-solid { padding: 14px 20px; border: 1px solid #fff; color: var(--forest-dark); background: #fff; }
@@ -76,7 +71,9 @@ button, input, textarea, select { font: inherit; }
 .btn-dark-solid { padding: 14px 20px; border: 1px solid var(--forest); color: #fff; background: var(--forest); }
 .btn-dark-solid:hover { border-color: var(--forest-dark); color: #fff; background: var(--forest-dark); }
 
-/* HERO */
+/* =========================================
+   HERO
+========================================= */
 .hero { position: relative; min-height: min(760px, max(650px, calc(100svh - 82px))); display: flex; align-items: center; overflow: hidden; color: #fff; background: var(--forest-dark); }
 .hero-photo, .hero-shade { position: absolute; inset: 0; }
 .hero-photo { background: url("../images/hero.jpg") center 54% / cover no-repeat; transform: scale(1.025); animation: hero-settle 1.8s ease-out both; }
@@ -92,7 +89,9 @@ button, input, textarea, select { font: inherit; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 @keyframes hero-settle { from { transform: scale(1.08); } to { transform: scale(1.025); } }
 
-/* SHARED SECTION STYLES */
+/* =========================================
+   SHARED SECTION STYLES
+========================================= */
 .section-space { padding: 112px 0; }
 .section-heading h2 { margin: 0; color: var(--ink); font-family: var(--serif); font-size: clamp(38px, 4.3vw, 57px); font-weight: 500; letter-spacing: -.035em; line-height: 1.14; }
 .section-heading h2 em { color: #92734e; }
@@ -100,7 +99,9 @@ button, input, textarea, select { font: inherit; }
 .section-topline { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 44px; }
 .section-aside { max-width: 310px; margin: 0 0 5px; color: var(--muted); font-size: 12px; line-height: 1.85; }
 
-/* ABOUT */
+/* =========================================
+   ABOUT
+========================================= */
 .about-section { background: var(--paper); }
 .about-visual { position: relative; max-width: 530px; padding: 0 42px 35px 0; }
 .about-visual > img { height: 565px; object-fit: cover; object-position: 50% 55%; }
@@ -111,7 +112,9 @@ button, input, textarea, select { font: inherit; }
 .service-value strong { font-size: 12px; font-weight: 700; }
 .service-value small { margin-top: 2px; color: var(--muted); font-size: 10px; }
 
-/* DESTINATIONS */
+/* =========================================
+   DESTINATIONS
+========================================= */
 .destinations-section { background: #eeeee8; }
 .destination-grid { --bs-gutter-y: 1.5rem; }
 .destination-card { height: 100%; }
@@ -125,7 +128,9 @@ button, input, textarea, select { font: inherit; }
 .destination-info h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 25px; font-weight: 600; }
 .destination-info > p:last-child { max-width: 240px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
 
-/* GALLERY */
+/* =========================================
+   GALLERY
+========================================= */
 .gallery-section { padding: 105px 0 112px; background: var(--paper); }
 .gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 36px; }
 .gallery-heading > p { max-width: 280px; margin: 0 0 5px; color: var(--muted); font-size: 11px; line-height: 1.8; }
@@ -138,7 +143,9 @@ button, input, textarea, select { font: inherit; }
 .gallery-hint { margin: 15px 0 0; color: #879087; font-size: 9px; letter-spacing: .06em; }
 .gallery-hint i { margin-right: 5px; }
 
-/* PACKAGES */
+/* =========================================
+   PACKAGES
+========================================= */
 .packages-section { background: #eeeee8; }
 .package-grid { --bs-gutter-y: 1.5rem; }
 .package-card { overflow: hidden; border: 1px solid #e1e1da; border-radius: 0; background: var(--paper); box-shadow: none; transition: transform .25s ease, box-shadow .25s ease; }
@@ -159,9 +166,9 @@ button, input, textarea, select { font: inherit; }
 .detail-button:hover { border-color: var(--forest); color: #fff; background: var(--forest); }
 .detail-button i { margin-left: auto; }
 
-/* =========================================================
-   FORM ELEMENTS — dipakai oleh form booking dan Contact.
-   ========================================================= */
+/* =========================================
+   FORM ELEMENTS
+========================================= */
 .form-field label {
   display: block;
   margin-bottom: 7px;
@@ -215,7 +222,9 @@ button, input, textarea, select { font: inherit; }
   color: #d3e4d3;
 }
 
-/* CONTACT */
+/* =========================================
+   CONTACT
+========================================= */
 .contact-section { background: var(--paper); }
 .contact-details { display: grid; gap: 23px; margin-top: 38px; }
 .contact-detail { display: flex; align-items: center; gap: 15px; }
@@ -235,7 +244,9 @@ button, input, textarea, select { font: inherit; }
 .contact-note { margin: 6px 0 0; color: #8b928c; font-size: 9px; }
 .contact-note i { margin-right: 5px; }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
 .site-footer { padding: 42px 0 22px; color: #fff; background: var(--forest-dark); }
 .brand-footer { color: #fff; }
 .brand-footer .brand-mark { border-color: rgba(255,255,255,.65); }
@@ -248,7 +259,9 @@ button, input, textarea, select { font: inherit; }
 .back-top:hover { color: #d7c4a1; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.48); font-size: 8px; letter-spacing: .1em; }
 
-/* PACKAGE DETAIL MODAL */
+/* =========================================
+   OVERLAY DETAIL PAKET
+========================================= */
 .package-modal-content { position: relative; overflow: hidden; border: 0; border-radius: 0; background: var(--paper); }
 .modal-close, .gallery-modal-close { position: absolute; top: 15px; right: 15px; z-index: 3; display: grid; place-items: center; width: 38px; height: 38px; border: 0; color: var(--ink); background: rgba(255,255,255,.92); }
 .modal-photo-wrap { height: 100%; min-height: 570px; background: #d9ded7; }
@@ -274,7 +287,9 @@ button, input, textarea, select { font: inherit; }
 .gallery-modal-close { top: 10px; right: 10px; }
 .modal-backdrop.show { opacity: .72; }
 
-/* REVEAL ANIMATION: elemen muncul lembut saat masuk viewport. */
+/* =========================================
+   ANIMATIONS
+========================================= */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
@@ -283,7 +298,9 @@ button, input, textarea, select { font: inherit; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* RESPONSIVE: laptop/tablet/mobile tanpa horizontal scrolling. */
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
 @media (max-width: 1199.98px) {
   .navbar-nav { gap: 17px; }
   .destination-photo { height: 265px; }
@@ -345,12 +362,9 @@ button, input, textarea, select { font: inherit; }
   .gallery-grid { grid-template-rows: 180px 145px 145px; }
 }
 
-/* =========================================================
-   VISUAL REVISION — fullscreen hero, floating navbar,
-   tidy gallery, refined package cards, elevated booking CTA.
-   ========================================================= */
-
-/* Floating transparent navbar over the hero; solid once scrolled. */
+/* =========================================
+   VISUAL REFINEMENTS
+========================================= */
 html { scroll-padding-top: 104px; }
 .site-header {
   position: fixed;
@@ -398,7 +412,6 @@ html { scroll-padding-top: 104px; }
 .site-header.is-scrolled .navbar-toggler { border-color: var(--line); }
 .site-header.is-scrolled .navbar-toggler-icon { filter: none; }
 
-/* The hero now fills the viewport, with the navbar floating above it. */
 .hero {
   min-height: 100vh;
   min-height: 100svh;
@@ -413,7 +426,6 @@ html { scroll-padding-top: 104px; }
 .hero-copy { max-width: 760px; }
 .hero h1 { max-width: 760px; }
 
-/* Even, aligned photo grid: six images in three balanced columns. */
 .gallery-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: auto;
@@ -431,7 +443,6 @@ html { scroll-padding-top: 104px; }
 .gallery-caption { padding: 34px 18px 15px; font-size: 10px; }
 .gallery-hint { margin-top: 20px; }
 
-/* More refined package cards with consistent image and content rhythm. */
 .packages-section {
   position: relative;
   overflow: hidden;
@@ -514,12 +525,10 @@ html { scroll-padding-top: 104px; }
   background: var(--forest-dark);
 }
 
-/* =========================================================
-   OVERLAY 02 — PLAN A TRIP
-   Ubah tampilan form pemesanan pada bagian ini.
-   ========================================================= */
-
-/* Struktur utama: panel foto di kiri dan formulir di kanan. */
+/* =========================================
+   OVERLAY PLAN A TRIP
+   Ubah tampilan form pemesanan di bagian ini.
+========================================= */
 .booking-modal .modal-dialog { max-width: min(1180px, calc(100vw - 44px)); }
 .booking-modal-content {
   overflow: hidden;
@@ -541,7 +550,6 @@ html { scroll-padding-top: 104px; }
   background: var(--forest-dark);
 }
 
-/* Panel kiri: foto, judul, dan ringkasan layanan. */
 .booking-copy {
   position: relative;
   display: flex;
@@ -598,7 +606,6 @@ html { scroll-padding-top: 104px; }
 }
 .booking-stamp i { color: #d7c4a1; font-size: 26px; }
 
-/* Panel kanan: judul dan ringkasan paket. */
 .booking-form-shell { display: flex; min-width: 0; flex-direction: column; justify-content: center; padding: 43px 48px 34px; color: var(--ink); background: #fbfaf7; }
 .booking-form-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 22px; padding: 0 38px 19px 0; border-bottom: 1px solid var(--line); }
 .booking-step-label { display: inline-flex; align-items: center; gap: 9px; color: #92734e; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
@@ -607,7 +614,6 @@ html { scroll-padding-top: 104px; }
 .booking-form-heading p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
 .booking-form-mark { margin-top: 4px; color: rgba(32,59,51,.17); font-family: var(--serif); font-size: 29px; letter-spacing: -.08em; }
 
-/* Kartu ringkasan paket otomatis mengikuti pilihan pengunjung. */
 .booking-selection { display: flex; align-items: center; gap: 13px; margin: 0 0 22px; padding: 13px 14px; border: 1px solid #e1e3dc; border-radius: 3px; background: #fff; transition: border-color .25s ease, background .25s ease; }
 .booking-selection.has-selection { border-color: rgba(91,121,96,.38); background: #f2f5ef; }
 .booking-selection-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 2px; color: #8c795d; background: #f0eee7; font-size: 17px; }
@@ -619,7 +625,6 @@ html { scroll-padding-top: 104px; }
 .booking-selection-status { display: inline-flex; align-items: center; gap: 5px; padding: 7px 9px; border: 1px solid #e4e5de; border-radius: 2px; color: #8b938b; font-size: 7px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; }
 .booking-selection.has-selection .booking-selection-status { border-color: rgba(91,121,96,.25); color: #52745a; background: rgba(255,255,255,.7); }
 
-/* Kelompok input: 01 informasi pemesan, 02 detail perjalanan. */
 .booking-form-group + .booking-form-group { margin-top: 19px; }
 .booking-group-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
 .booking-group-heading > span { display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid #e1e2da; border-radius: 50%; color: #9a805e; font-family: var(--serif); font-size: 10px; }
@@ -633,22 +638,50 @@ html { scroll-padding-top: 104px; }
 .booking-form .form-control:focus,
 .booking-form .form-select:focus { border-color: #a58d6d; box-shadow: 0 0 0 3px rgba(159,137,106,.1) !important; }
 
-/* Catatan simulasi dan tombol Kirim Rencana. */
 .booking-form-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .booking-note { max-width: 250px; margin: 0; color: #879087; font-size: 8px; line-height: 1.65; }
 .booking-note i { margin-right: 5px; color: #718675; }
 .booking-submit { min-width: 175px; min-height: 46px; margin: 0; padding: 12px 16px; white-space: nowrap; }
 .booking-form .form-feedback { margin-top: 9px; color: #a24d3d; font-size: 9px; }
 .booking-form .form-feedback.success { color: #487f62; }
+
+.booking-form .field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  color: #b4442f;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: 0;
+  transition: max-height .2s ease, margin .2s ease, opacity .2s ease;
+}
+.booking-form .field-error.is-visible {
+  max-height: 48px;
+  margin-top: 6px;
+  opacity: 1;
+}
+.booking-form .field-error i { flex: 0 0 auto; margin-top: 1px; font-size: 11px; }
+.booking-form .form-field.has-error .form-control,
+.booking-form .form-field.has-error .form-select {
+  border-color: #c95843;
+  background-color: #fff8f6;
+}
+.booking-form .form-field.has-error .form-control:focus,
+.booking-form .form-field.has-error .form-select:focus {
+  border-color: #b4442f;
+  box-shadow: 0 0 0 3px rgba(180,68,47,.12) !important;
+}
 .booking-back-button { align-self: flex-start; margin-top: 15px; padding: 5px 0; border: 0; color: #7c877e; background: transparent; font-size: 9px; transition: color .2s ease; }
 .booking-back-button:hover { color: var(--forest-dark); }
 .booking-back-button i { margin-right: 6px; }
 
-/* Tombol close di sudut overlay Plan a Trip. */
 .booking-modal-close { position: absolute; top: 15px; right: 15px; z-index: 8; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(32,59,51,.12); border-radius: 50%; color: var(--forest-dark); background: rgba(255,255,255,.94); transition: transform .2s ease, background .2s ease; }
 .booking-modal-close:hover { transform: rotate(90deg); background: #fff; }
 
-/* Tablet: panel foto berada di atas form. */
 @media (max-width: 991.98px) {
   .booking-panel { grid-template-columns: 1fr; }
   .booking-copy { min-height: 350px; padding: 36px 38px 30px; }
@@ -659,7 +692,6 @@ html { scroll-padding-top: 104px; }
   .booking-form-shell { padding: 38px 42px 30px; }
 }
 
-/* Mobile: semua kolom form disusun vertikal. */
 @media (max-width: 575.98px) {
   .booking-modal .modal-dialog { max-width: calc(100vw - 20px); margin: 10px auto; }
   .booking-copy { min-height: 300px; padding: 30px 24px 25px; }
@@ -683,6 +715,9 @@ html { scroll-padding-top: 104px; }
 }
 
 
+/* =========================================
+   RESPONSIVE REFINEMENTS
+========================================= */
 @media (max-width: 1199.98px) {
   .package-image { height: 215px; }
 }
@@ -727,17 +762,14 @@ html { scroll-padding-top: 104px; }
 }
 @media (max-width: 380px) {
   .gallery-grid { gap: 9px; }
-  .gallery-item,
-  .gallery-item-large { aspect-ratio: 1 / 1; }
+  .gallery-item { aspect-ratio: 1 / 1; }
 }
 
 
-/* Section responsif untuk layout utama (navbar, hero, galeri, dan packages). */
-
-/* =========================================================
-   THIRD OVERLAY — INVOICE / BOOKING SUMMARY
+/* =========================================
+   OVERLAY INVOICE
    Ditampilkan setelah form Plan a Trip lolos validasi.
-   ========================================================= */
+========================================= */
 .invoice-modal .modal-dialog {
   max-width: min(900px, calc(100vw - 36px));
 }
@@ -939,6 +971,9 @@ html { scroll-padding-top: 104px; }
   .invoice-actions .btn { width: 100%; }
 }
 
+/* =========================================
+   PRINT STYLES
+========================================= */
 @media print {
   @page { size: A4; margin: 12mm; }
   body { background: #fff !important; }

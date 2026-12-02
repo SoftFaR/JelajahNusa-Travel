@@ -1,26 +1,7 @@
-/* =========================================================
-   JELAJAHNUSA — JAVASCRIPT
-
-   PETA BAGIAN KODE:
-   01. DATA PAKET              -> ubah nama, harga, foto, dan fasilitas.
-   02. PENGATURAN MODAL        -> mengatur overlay Bootstrap.
-   03. DETAIL PAKET            -> isi popup detail dari data paket.
-   04. PLAN A TRIP             -> pilih paket dan buka form booking.
-   05. GALERI                   -> buka foto dalam ukuran besar.
-   06. INVOICE                  -> format data dan hitung total biaya.
-   07. FORM BOOKING             -> validasi dan tampilkan invoice.
-   08. FORM CONTACT             -> validasi pesan pengunjung.
-   09. NAVBAR                   -> ubah tampilan saat halaman di-scroll.
-   10. FOOTER & ANIMASI         -> tahun otomatis dan reveal on scroll.
-
-   Kode sengaja ditulis lengkap dan mudah dibaca agar mudah dipelajari
-   serta mudah diubah saat diperlukan.
-   ========================================================= */
-
-// =========================================================
-// 01. DATA PAKET
-// Ubah nama, lokasi, foto, durasi, harga, dan fasilitas di sini.
-// =========================================================
+// ==========================================
+// DATA PAKET WISATA
+// Ubah nama, harga, durasi, dan fasilitas di bagian ini.
+// ==========================================
 const packages = {
   bali: {
     name: 'Bali Escape',
@@ -57,7 +38,7 @@ const packages = {
     description: 'Jelajahi gugusan pulau, menikmati kejernihan laut, dan mengenal keindahan bawah laut Raja Ampat melalui perjalanan antarpulau.',
     includes: ['Transportasi kapal lokal', 'Penginapan 3 malam', 'Perlengkapan snorkeling', 'Pemandu perjalanan']
   },
-  
+
   'labuan-bajo': {
     name: 'Labuan Bajo Explorer',
     location: 'NUSA TENGGARA TIMUR',
@@ -71,10 +52,9 @@ const packages = {
   }
 };
 
-// =========================================================
-// 02. PENGATURAN MODAL BOOTSTRAP
-// Ada empat modal: detail paket, Plan a Trip, invoice, dan galeri.
-// =========================================================
+// ==========================================
+// MODAL SETUP
+// ==========================================
 const packageModalElement = document.getElementById('packageModal');
 const packageModal = bootstrap.Modal.getOrCreateInstance(packageModalElement);
 const bookingModalElement = document.getElementById('bookingModal');
@@ -85,11 +65,9 @@ const galleryModalElement = document.getElementById('galleryModal');
 const galleryModal = bootstrap.Modal.getOrCreateInstance(galleryModalElement);
 let selectedPackage = '';
 
-// =========================================================
-// 03. DETAIL PAKET
-// Satu modal dipakai ulang untuk semua paket wisata.
-// =========================================================
-// Tampilkan isi paket yang dipilih ke dalam satu modal.
+// ==========================================
+// PACKAGE DETAILS
+// ==========================================
 function showPackageDetails(packageId) {
   const packageInfo = packages[packageId];
 
@@ -107,7 +85,6 @@ function showPackageDetails(packageId) {
   document.getElementById('modalPackagePrice').textContent = packageInfo.price;
   document.getElementById('modalPackageDescription').textContent = packageInfo.description;
 
-  // Daftar fasilitas dibuat dari array agar mudah dirawat.
   const includeList = document.getElementById('modalPackageIncludes');
   includeList.innerHTML = '';
   packageInfo.includes.forEach(function (facility) {
@@ -122,18 +99,15 @@ function showPackageDetails(packageId) {
   packageModal.show();
 }
 
-// Semua tombol Detail Paket memakai event listener yang sama.
 document.querySelectorAll('[data-package]').forEach(function (button) {
   button.addEventListener('click', function () {
     showPackageDetails(button.dataset.package);
   });
 });
 
-// =========================================================
-// 04. PLAN A TRIP
-// Bagian ini menghubungkan pilihan paket dengan form booking.
-// =========================================================
-// Perbarui ringkasan paket pada form Plan a Trip.
+// ==========================================
+// PLAN A TRIP
+// ==========================================
 const bookingPackageSelect = document.getElementById('bookingPackage');
 const bookingSelection = document.getElementById('bookingSelection');
 const bookingSelectedName = document.getElementById('bookingSelectedName');
@@ -162,8 +136,6 @@ function updateBookingSelection() {
 bookingPackageSelect.addEventListener('change', updateBookingSelection);
 updateBookingSelection();
 
-// Tombol di modal detail menyiapkan pilihan paket, lalu membuka overlay form.
-// Overlay kedua baru ditampilkan setelah overlay detail benar-benar tertutup.
 let shouldOpenBookingModal = false;
 
 document.getElementById('bookFromModal').addEventListener('click', function () {
@@ -173,6 +145,7 @@ document.getElementById('bookFromModal').addEventListener('click', function () {
   bookingPackageSelect.value = packageInfo.name;
   updateBookingSelection();
   document.getElementById('bookingFeedback').textContent = '';
+  clearFieldErrors();
   shouldOpenBookingModal = true;
   packageModal.hide();
 });
@@ -188,10 +161,9 @@ bookingModalElement.addEventListener('shown.bs.modal', function () {
   document.getElementById('booking-title').focus({ preventScroll: true });
 });
 
-// =========================================================
-// 05. GALERI FOTO
-// Klik foto galeri untuk membuka modal foto berukuran besar.
-// =========================================================
+// ==========================================
+// GALLERY
+// ==========================================
 document.querySelectorAll('[data-gallery-src]').forEach(function (photoButton) {
   photoButton.addEventListener('click', function () {
     const galleryImage = document.getElementById('galleryModalImage');
@@ -201,17 +173,15 @@ document.querySelectorAll('[data-gallery-src]').forEach(function (photoButton) {
   });
 });
 
-// =========================================================
-// 06. DATA DAN FORMAT INVOICE
-// Fungsi di bagian ini menyiapkan tanggal, harga, dan isi invoice.
-// =========================================================
-// Tanggal booking minimal hari ini agar tanggal lampau tidak dipilih.
+// ==========================================
+// INVOICE
+// Total dihitung dari harga paket x jumlah peserta.
+// ==========================================
 const bookingDate = document.getElementById('bookingDate');
 const today = new Date();
 const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split('T')[0];
 bookingDate.min = localToday;
 
-// Format harga ke Rupiah untuk ringkasan invoice.
 function formatRupiah(amount) {
   return new Intl.NumberFormat('id-ID', {
     style: 'currency',
@@ -220,7 +190,6 @@ function formatRupiah(amount) {
   }).format(amount).replace(/\u00a0/g, ' ');
 }
 
-// Format tanggal input agar mudah dibaca pada invoice.
 function formatLongDate(dateValue) {
   return new Date(dateValue + 'T00:00:00').toLocaleDateString('id-ID', {
     day: 'numeric',
@@ -229,7 +198,6 @@ function formatLongDate(dateValue) {
   });
 }
 
-// Isi invoice dari data form yang sudah lolos validasi.
 function populateInvoice(bookingData) {
   const now = new Date();
   const dateCode = now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
@@ -257,52 +225,122 @@ function populateInvoice(bookingData) {
   document.getElementById('invoiceTotal').textContent = formatRupiah(totalPrice);
 }
 
-// =========================================================
-// 07. FORM BOOKING DAN PERPINDAHAN KE INVOICE
-// Form diperiksa terlebih dahulu. Jika valid, modal form ditutup
-// lalu overlay invoice dibuka setelah animasi penutupan selesai.
-// =========================================================
+// ==========================================
+// BOOKING FORM
+// ==========================================
 let shouldOpenInvoiceModal = false;
 const bookingForm = document.getElementById('bookingForm');
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const bookingFields = {
+  name: { input: document.getElementById('bookingName'), error: document.getElementById('errorName') },
+  email: { input: document.getElementById('bookingEmail'), error: document.getElementById('errorEmail') },
+  package: { input: bookingPackageSelect, error: document.getElementById('errorPackage') },
+  date: { input: bookingDate, error: document.getElementById('errorDate') },
+  participants: { input: document.getElementById('bookingParticipants'), error: document.getElementById('errorParticipants') }
+};
+
+function clearFieldErrors() {
+  Object.keys(bookingFields).forEach(function (key) {
+    const field = bookingFields[key];
+    field.error.textContent = '';
+    field.error.classList.remove('is-visible');
+    field.input.closest('.form-field').classList.remove('has-error');
+  });
+}
+
+function setFieldError(key, message) {
+  const field = bookingFields[key];
+  if (!field) return;
+  field.error.innerHTML = '<i class="bi bi-exclamation-circle"></i><span>' + message + '</span>';
+  field.error.classList.add('is-visible');
+  field.input.closest('.form-field').classList.add('has-error');
+}
+
 bookingForm.addEventListener('submit', function (event) {
   event.preventDefault();
-  const form = event.currentTarget;
-  const feedback = document.getElementById('bookingFeedback');
+  clearFieldErrors();
 
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    feedback.textContent = 'Periksa kembali data booking, termasuk email, tanggal, dan jumlah peserta.';
-    feedback.classList.remove('success');
+  const nama = document.getElementById('bookingName').value.trim();
+  const email = document.getElementById('bookingEmail').value.trim();
+  const paket = bookingPackageSelect.value;
+  const inputJumlah = document.getElementById('bookingParticipants');
+  const jumlah = Number(inputJumlah.value);
+  const berangkat = bookingDate.value;
+  const hariIni = localToday;
+  let hasError = false;
+
+  if (nama === "") {
+    setFieldError("name", "Nama pemesan wajib diisi.");
+    hasError = true;
+  } else if (nama.length < 3) {
+    setFieldError("name", "Nama pemesan minimal 3 karakter.");
+    hasError = true;
+  }
+
+  if (email === "") {
+    setFieldError("email", "Email wajib diisi.");
+    hasError = true;
+  } else if (!emailPattern.test(email)) {
+    setFieldError("email", "Format email belum valid. Contoh: nama@email.com");
+    hasError = true;
+  }
+
+  if (paket === "") {
+    setFieldError("package", "Paket wisata wajib dipilih.");
+    hasError = true;
+  }
+
+  if (inputJumlah.value === "") {
+    setFieldError("participants", "Jumlah orang tidak boleh kosong.");
+    hasError = true;
+  } else if (jumlah < 1) {
+    setFieldError("participants", "Jumlah orang minimal 1 orang.");
+    hasError = true;
+  } else if (jumlah > 20) {
+    setFieldError("participants", "Jumlah orang maksimal 20 orang.");
+    hasError = true;
+  }
+
+  if (berangkat === "") {
+    setFieldError("date", "Tanggal berangkat tidak boleh kosong.");
+    hasError = true;
+  } else if (berangkat < hariIni) {
+    setFieldError("date", "Tanggal berangkat tidak boleh kurang dari hari ini.");
+    hasError = true;
+  }
+
+  if (hasError) {
+    const firstInvalid = bookingForm.querySelector('.form-field.has-error input, .form-field.has-error select');
+    if (firstInvalid) firstInvalid.focus();
     return;
   }
 
-  const packageName = bookingPackageSelect.value;
   const packageInfo = Object.values(packages).find(function (item) {
-    return item.name === packageName;
+    return item.name === paket;
   });
 
   if (!packageInfo) {
-    feedback.textContent = 'Silakan pilih paket wisata terlebih dahulu.';
-    feedback.classList.remove('success');
+    setFieldError("package", "Silakan pilih paket wisata terlebih dahulu.");
+    bookingFields.package.input.focus();
     return;
   }
 
   const bookingData = {
-    name: document.getElementById('bookingName').value.trim(),
-    email: document.getElementById('bookingEmail').value.trim(),
-    packageName: packageName,
-    date: bookingDate.value,
-    participants: Number(document.getElementById('bookingParticipants').value),
+    name: nama,
+    email: email,
+    packageName: paket,
+    date: berangkat,
+    participants: jumlah,
     packageInfo: packageInfo
   };
 
   populateInvoice(bookingData);
-  feedback.textContent = '';
+  document.getElementById('bookingFeedback').textContent = '';
   shouldOpenInvoiceModal = true;
   bookingModal.hide();
 });
 
-// Tampilkan invoice hanya setelah overlay Plan a Trip selesai ditutup.
 bookingModalElement.addEventListener('hidden.bs.modal', function () {
   if (!shouldOpenInvoiceModal) return;
 
@@ -314,23 +352,21 @@ invoiceModalElement.addEventListener('shown.bs.modal', function () {
   document.getElementById('invoiceTitle').focus({ preventScroll: true });
 });
 
-// Tombol cetak menggunakan dialog print browser; invoice dapat disimpan sebagai PDF.
 document.getElementById('printInvoice').addEventListener('click', function () {
   window.print();
 });
 
-// Bersihkan data form setelah pengunjung selesai melihat invoice.
 invoiceModalElement.addEventListener('hidden.bs.modal', function () {
   bookingForm.reset();
   bookingPackageSelect.value = '';
   bookingDate.min = localToday;
+  clearFieldErrors();
   updateBookingSelection();
 });
 
-// =========================================================
-// 08. FORM CONTACT
-// Validasi nama, email, subjek, dan pesan sebelum menampilkan feedback.
-// =========================================================
+// ==========================================
+// CONTACT FORM
+// ==========================================
 document.getElementById('contactForm').addEventListener('submit', function (event) {
   event.preventDefault();
   const form = event.currentTarget;
@@ -370,10 +406,9 @@ document.getElementById('contactForm').addEventListener('submit', function (even
   form.reset();
 });
 
-// =========================================================
-// 09. NAVBAR SAAT SCROLL
-// Navbar transparan di hero dan berubah terang setelah halaman digulir.
-// =========================================================
+// ==========================================
+// NAVBAR SCROLL
+// ==========================================
 const siteHeader = document.querySelector('.site-header');
 function updateHeaderState() {
   siteHeader.classList.toggle('is-scrolled', window.scrollY > 36);
@@ -381,7 +416,9 @@ function updateHeaderState() {
 updateHeaderState();
 window.addEventListener('scroll', updateHeaderState, { passive: true });
 
-// Tutup menu navigasi mobile setelah salah satu tautan dipilih.
+// ==========================================
+// MOBILE NAVIGATION
+// ==========================================
 document.querySelectorAll('#mainNavbar a').forEach(function (link) {
   link.addEventListener('click', function () {
     const navbarContent = document.getElementById('mainNavbar');
@@ -391,13 +428,11 @@ document.querySelectorAll('#mainNavbar a').forEach(function (link) {
   });
 });
 
-// =========================================================
-// 10. FOOTER DAN ANIMASI REVEAL
-// =========================================================
-// Tahun footer mengikuti tahun perangkat.
+// ==========================================
+// FOOTER & ANIMATIONS
+// ==========================================
 document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-// Animasi reveal ringan dengan IntersectionObserver.
 const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver(function (entries, observer) {
@@ -413,7 +448,6 @@ if ('IntersectionObserver' in window) {
     revealObserver.observe(item);
   });
 } else {
-  // Fallback untuk browser yang belum mendukung IntersectionObserver.
   revealItems.forEach(function (item) {
     item.classList.add('is-visible');
   });
