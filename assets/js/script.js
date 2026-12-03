@@ -241,6 +241,7 @@ function isiInvoice(data) {
   document.getElementById('invoiceIssuedDate').textContent = formatTanggal(tanggalHariIni);
   document.getElementById('invoiceCustomerName').textContent = data.nama;
   document.getElementById('invoiceCustomerEmail').textContent = data.email;
+  document.getElementById('invoiceCustomerPhone').textContent = data.telepon !== '' ? data.telepon : '—';
   document.getElementById('invoicePackageName').textContent = paket.name;
   document.getElementById('invoiceDestination').textContent = paket.location;
   document.getElementById('invoiceTravelDate').textContent = 'Berangkat: ' + formatTanggal(data.tanggal);
@@ -259,9 +260,10 @@ function isiInvoice(data) {
 let bukaInvoiceSetelahTutup = false;
 const formBooking = document.getElementById('bookingForm');
 const polaEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const polaTelepon = /^[+]?[\d\s()-]{8,20}$/;
 
 function hapusSemuaError() {
-  const daftarIdError = ['errorName', 'errorEmail', 'errorPackage', 'errorDate', 'errorParticipants'];
+  const daftarIdError = ['errorName', 'errorPhone', 'errorEmail', 'errorPackage', 'errorDate', 'errorParticipants'];
 
   daftarIdError.forEach(function (idError) {
     const kotakError = document.getElementById(idError);
@@ -283,10 +285,12 @@ formBooking.addEventListener('submit', function (event) {
   hapusSemuaError();
 
   const inputNama = document.getElementById('bookingName');
+  const inputTelepon = document.getElementById('bookingPhone');
   const inputEmail = document.getElementById('bookingEmail');
   const inputJumlah = document.getElementById('bookingParticipants');
 
   const nama = inputNama.value.trim();
+  const telepon = inputTelepon.value.trim();
   const email = inputEmail.value.trim();
   const namaPaket = pilihanPaket.value;
   const jumlah = Number(inputJumlah.value);
@@ -307,6 +311,11 @@ formBooking.addEventListener('submit', function (event) {
     adaError = true;
   } else if (!polaEmail.test(email)) {
     tampilkanError('errorEmail', inputEmail, 'Format email belum valid. Contoh: nama@email.com');
+    adaError = true;
+  }
+
+  if (telepon !== '' && !polaTelepon.test(telepon)) {
+    tampilkanError('errorPhone', inputTelepon, 'Format nomor telepon belum valid. Contoh: 0812-3456-7890');
     adaError = true;
   }
 
@@ -353,6 +362,7 @@ formBooking.addEventListener('submit', function (event) {
 
   isiInvoice({
     nama: nama,
+    telepon: telepon,
     email: email,
     paket: paket,
     tanggal: tanggalBerangkat,
@@ -391,7 +401,7 @@ elemenModalInvoice.addEventListener('hidden.bs.modal', function () {
 const formKontak = document.getElementById('contactForm');
 
 function hapusSemuaErrorKontak() {
-  const daftarIdError = ['errorContactName', 'errorContactEmail', 'errorContactSubject', 'errorContactMessage'];
+  const daftarIdError = ['errorContactName', 'errorContactPhone', 'errorContactEmail', 'errorContactSubject', 'errorContactMessage'];
 
   daftarIdError.forEach(function (idError) {
     const kotakError = document.getElementById(idError);
@@ -414,11 +424,13 @@ formKontak.addEventListener('submit', function (event) {
 
   const feedback = document.getElementById('contactFeedback');
   const inputNama = document.getElementById('contactName');
+  const inputTelepon = document.getElementById('contactPhone');
   const inputEmail = document.getElementById('contactEmail');
   const inputSubjek = document.getElementById('contactSubject');
   const inputPesan = document.getElementById('contactMessage');
 
   const nama = inputNama.value.trim();
+  const telepon = inputTelepon.value.trim();
   const email = inputEmail.value.trim();
   const subjek = inputSubjek.value.trim();
   const pesan = inputPesan.value.trim();
@@ -438,6 +450,11 @@ formKontak.addEventListener('submit', function (event) {
     adaError = true;
   } else if (!polaEmail.test(email)) {
     tampilkanErrorKontak('errorContactEmail', inputEmail, 'Format email belum valid. Contoh: nama@email.com');
+    adaError = true;
+  }
+
+  if (telepon !== '' && !polaTelepon.test(telepon)) {
+    tampilkanErrorKontak('errorContactPhone', inputTelepon, 'Format nomor telepon belum valid. Contoh: 0812-3456-7890');
     adaError = true;
   }
 

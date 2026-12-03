@@ -240,7 +240,20 @@
                   <small class="field-error" id="errorContactEmail" role="alert"></small>
                 </div>
 
-                <div class="col-12 form-field">
+                <div class="col-md-6 form-field">
+                  <label for="contactPhone">No Telepon <small class="text-muted">(opsional)</small></label>
+                  <input
+                    class="form-control"
+                    id="contactPhone"
+                    name="phone"
+                    type="tel"
+                    placeholder="0812-3456-7890"
+                    autocomplete="tel"
+                  >
+                  <small class="field-error" id="errorContactPhone" role="alert"></small>
+                </div>
+
+                <div class="col-md-6 form-field">
                   <label for="contactSubject">Subjek <sup>*</sup></label>
                   <input
                     class="form-control"
@@ -397,6 +410,19 @@
                     </div>
 
                     <div class="form-field">
+                      <label for="bookingPhone">No Telepon <small class="text-muted">(opsional)</small></label>
+                      <input
+                        class="form-control"
+                        id="bookingPhone"
+                        name="bookingPhone"
+                        type="tel"
+                        placeholder="0812-3456-7890"
+                        autocomplete="tel"
+                      >
+                      <small class="field-error" id="errorPhone" role="alert"></small>
+                    </div>
+
+                    <div class="form-field booking-field-full">
                       <label for="bookingEmail">Alamat email <sup>*</sup></label>
                       <input
                         class="form-control"
@@ -519,6 +545,7 @@
                 <small>DIKIRIM KEPADA</small>
                 <strong id="invoiceCustomerName">Nama Pemesan</strong>
                 <span id="invoiceCustomerEmail">email@example.com</span>
+                <span id="invoiceCustomerPhone">—</span>
               </div>
               <div class="invoice-info-block">
                 <small>RINGKASAN PERJALANAN</small>
